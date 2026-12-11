@@ -125,7 +125,8 @@ const showRoleSelector = computed(() => isLogin.value || isRegistration.value);
             </section>
 
             <section
-                class="flex min-w-0 flex-col justify-between px-2 py-3 sm:px-8 lg:px-10 lg:py-5 xl:px-16"
+                class="flex min-w-0 flex-col justify-between px-2 sm:px-8 lg:px-10 xl:px-16"
+                :class="isRegistration ? 'py-2 lg:py-2' : 'py-3 lg:py-5'"
             >
                 <div
                     class="flex items-center justify-between text-[9px] font-medium tracking-wide text-[#168b7c] uppercase"
@@ -145,7 +146,10 @@ const showRoleSelector = computed(() => isLogin.value || isRegistration.value);
                     </button>
                 </div>
 
-                <div class="mx-auto my-10 w-full max-w-[430px] lg:my-8">
+                <div
+                    class="mx-auto w-full max-w-[430px]"
+                    :class="isRegistration ? 'my-3' : 'my-10 lg:my-8'"
+                >
                     <p
                         class="text-[9px] font-semibold tracking-wide text-[#168b7c] uppercase"
                     >
@@ -160,7 +164,10 @@ const showRoleSelector = computed(() => isLogin.value || isRegistration.value);
                         {{ description }}
                     </p>
 
-                    <div v-if="showRoleSelector" class="mt-6">
+                    <div
+                        v-if="showRoleSelector"
+                        :class="isRegistration ? 'mt-4' : 'mt-6'"
+                    >
                         <p
                             class="mb-2 text-[10px] font-semibold text-[#30493e]"
                         >
@@ -206,7 +213,9 @@ const showRoleSelector = computed(() => isLogin.value || isRegistration.value);
                         </div>
                     </div>
 
-                    <div class="mt-6"><slot /></div>
+                    <div :class="isRegistration ? 'mt-4' : 'mt-6'">
+                        <slot />
+                    </div>
                 </div>
 
                 <footer class="text-center text-[9px] leading-5 text-[#879187]">

@@ -29,11 +29,11 @@ defineOptions({
         v-bind="store.form()"
         :reset-on-success="['password', 'password_confirmation']"
         v-slot="{ errors, processing }"
-        class="flex flex-col gap-4"
+        class="flex flex-col gap-3"
     >
         <input type="hidden" name="role" :value="selectedAuthRole" />
-        <div class="grid gap-4">
-            <div class="grid gap-2">
+        <div class="grid gap-3">
+            <div class="grid gap-1.5">
                 <Label
                     for="name"
                     class="text-[10px] font-semibold text-[#30493e]"
@@ -48,12 +48,12 @@ defineOptions({
                     autocomplete="name"
                     name="name"
                     placeholder="Full name"
-                    class="h-11 rounded-lg border-[#dfe3dc] bg-white text-xs shadow-none placeholder:text-[#98a298] focus-visible:border-[#2d6650] focus-visible:ring-[#2d6650]/20"
+                    class="h-10 rounded-lg border-[#dfe3dc] bg-white text-xs shadow-none placeholder:text-[#98a298] focus-visible:border-[#2d6650] focus-visible:ring-[#2d6650]/20"
                 />
                 <InputError :message="errors.name" />
             </div>
 
-            <div class="grid gap-2">
+            <div class="grid gap-1.5">
                 <Label
                     for="email"
                     class="text-[10px] font-semibold text-[#30493e]"
@@ -67,12 +67,12 @@ defineOptions({
                     autocomplete="email"
                     name="email"
                     placeholder="email@example.com"
-                    class="h-11 rounded-lg border-[#dfe3dc] bg-white text-xs shadow-none placeholder:text-[#98a298] focus-visible:border-[#2d6650] focus-visible:ring-[#2d6650]/20"
+                    class="h-10 rounded-lg border-[#dfe3dc] bg-white text-xs shadow-none placeholder:text-[#98a298] focus-visible:border-[#2d6650] focus-visible:ring-[#2d6650]/20"
                 />
                 <InputError :message="errors.email" />
             </div>
 
-            <div class="grid gap-2">
+            <div class="grid gap-1.5">
                 <Label
                     for="password"
                     class="text-[10px] font-semibold text-[#30493e]"
@@ -86,12 +86,12 @@ defineOptions({
                     name="password"
                     placeholder="Password"
                     :passwordrules="passwordRules"
-                    class="h-11 rounded-lg border-[#dfe3dc] bg-white text-xs shadow-none placeholder:text-[#98a298] focus-visible:border-[#2d6650] focus-visible:ring-[#2d6650]/20"
+                    class="h-10 rounded-lg border-[#dfe3dc] bg-white text-xs shadow-none placeholder:text-[#98a298] focus-visible:border-[#2d6650] focus-visible:ring-[#2d6650]/20"
                 />
                 <InputError :message="errors.password" />
             </div>
 
-            <div class="grid gap-2">
+            <div class="grid gap-1.5">
                 <Label
                     for="password_confirmation"
                     class="text-[10px] font-semibold text-[#30493e]"
@@ -105,14 +105,14 @@ defineOptions({
                     name="password_confirmation"
                     placeholder="Confirm password"
                     :passwordrules="passwordRules"
-                    class="h-11 rounded-lg border-[#dfe3dc] bg-white text-xs shadow-none placeholder:text-[#98a298] focus-visible:border-[#2d6650] focus-visible:ring-[#2d6650]/20"
+                    class="h-10 rounded-lg border-[#dfe3dc] bg-white text-xs shadow-none placeholder:text-[#98a298] focus-visible:border-[#2d6650] focus-visible:ring-[#2d6650]/20"
                 />
                 <InputError :message="errors.password_confirmation" />
             </div>
 
             <Button
                 type="submit"
-                class="portal-button mt-1 h-11 w-full rounded-lg bg-[#294b3d] text-xs font-semibold text-white hover:bg-[#1e3c30]"
+                class="portal-button mt-1 h-10 w-full rounded-lg bg-[#294b3d] text-xs font-semibold text-white hover:bg-[#1e3c30]"
                 tabindex="5"
                 :disabled="processing"
                 data-test="register-user-button"
