@@ -59,7 +59,11 @@ defineProps<{
 
         <div class="space-x-1 text-center text-sm text-muted-foreground">
             <span>Or, return to</span>
-            <Link :href="login()" class="font-medium text-[#111827] underline decoration-[#111827]/50 underline-offset-2 hover:text-[#294b3d]">log in</Link>
+            <Link
+                :href="login()"
+                class="font-medium text-[#111827] underline decoration-[#111827]/50 underline-offset-2 hover:text-[#294b3d]"
+                >log in</Link
+            >
         </div>
     </div>
 </template>

@@ -6,13 +6,13 @@ A disposable web prototype for the Group 6 internship application scenario. The 
 
 The faculty needs a system for students to record internship applications and for administrators to review them.
 
-| Requirement | Prototype status |
-| --- | --- |
-| FR1: Students and administrators register and log in | Implemented. Registration returns users to the login page. |
-| FR2: Students create an application with company, position, date, and remarks | Implemented. The form also records the state/location. |
-| FR3: Students delete a pending application | Implemented with a confirmation dialog. |
-| FR4: Students update a pending application | Implemented. |
-| FR5: Administrators approve or reject pending applications | Not implemented yet. The admin account currently has a basic dashboard. |
+| Requirement                                                                   | Prototype status                                                        |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| FR1: Students and administrators register and log in                          | Implemented. Registration returns users to the login page.              |
+| FR2: Students create an application with company, position, date, and remarks | Implemented. The form also records the state/location.                  |
+| FR3: Students delete a pending application                                    | Implemented with a confirmation dialog.                                 |
+| FR4: Students update a pending application                                    | Implemented.                                                            |
+| FR5: Administrators approve or reject pending applications                    | Not implemented yet. The admin account currently has a basic dashboard. |
 
 This repository contains the prototype, not the separate production application. Administrator self-registration is enabled for this coursework prototype and should be restricted before any real deployment.
 
