@@ -1,24 +1,265 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Administrator account | Internship Portal</title>
-    @vite(['resources/css/app.css'])
-</head>
-<body class="min-h-screen bg-[#f7f5ee] font-sans text-[#20352d] antialiased">
-    <header class="bg-[#123f32] text-white">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
-            <div class="flex items-center gap-3"><span class="grid size-10 place-items-center rounded-xl bg-[#d8e7c6] text-lg font-bold text-[#123f32]">I</span><span><span class="block text-sm font-semibold tracking-wide">INTERNSHIP PORTAL</span><span class="block text-xs text-white/65">Administrator workspace</span></span></div>
-            <form method="POST" action="{{ route('logout') }}">@csrf<button class="portal-button rounded-full border border-white/25 px-4 py-2 text-sm text-white hover:bg-white/10">Log out</button></form>
+
+@extends('layouts.admin')
+
+@section('title', 'Pending Applications')
+
+@section('banner-title', 'Pending Applications')
+
+@section('banner-description')
+    Review each application. Help the next chapter begin.
+@endsection
+
+@section('content')
+
+<div class="section-heading">
+    <h2>
+        Awaiting your review
+
+        <span class="count-badge">
+            {{ $pendingCount }}
+        </span>
+    </h2>
+
+    <span class="muted">
+        {{ $applications->count() }} pending
+        {{ Str::plural('application', $applications->count()) }}
+    </span>
+</div>
+
+<!-- Search and Filter -->
+
+<form
+    method="GET"
+    action="{{ route('admin.dashboard') }}"
+    class="filter-bar"
+    id="filterForm"
+>
+    <input
+        type="search"
+        name="search"
+        id="searchInput"
+        placeholder="Search company name..."
+        value="{{ request('search') }}"
+        aria-label="Search company name"
+    >
+
+    <select
+        name="position"
+        aria-label="Filter by position"
+        onchange="this.form.submit()"
+    >
+        <option value="">All positions</option>
+
+        @foreach($positions as $position)
+            <option
+                value="{{ $position }}"
+                @selected(request('position') === $position)
+            >
+                {{ $position }}
+            </option>
+        @endforeach
+    </select>
+
+    <select
+        name="state"
+        aria-label="Filter by state"
+        onchange="this.form.submit()"
+    >
+        <option value="">All states</option>
+
+        @foreach($states as $state)
+            <option
+                value="{{ $state }}"
+                @selected(request('state') === $state)
+            >
+                {{ $state }}
+            </option>
+        @endforeach
+    </select>
+
+    <a
+        href="{{ route('admin.dashboard') }}"
+        class="reset-button"
+    >
+        Reset
+    </a>
+</form>
+
+<div class="review-grid">
+
+    <div>
+
+        @forelse($applications as $application)
+
+            <article class="application-card">
+
+                <div class="card-header">
+
+                    <div class="company-info">
+
+                        <div class="company-logo">
+                            {{ Str::upper(Str::substr($application->company_name, 0, 3)) }}
+                        </div>
+
+                        <div>
+                            <div class="small-label">
+                                INTERNSHIP APPLICATION
+                            </div>
+
+                            <h3 class="company-name">
+                                {{ $application->company_name }}
+                            </h3>
+                        </div>
+
+                    </div>
+
+                    <span class="status-badge pending">
+                        ◷ Pending
+                    </span>
+
+                </div>
+
+                <div class="application-details">
+
+                    <div>
+                        <div class="detail-label">♙ Student</div>
+                        <div class="detail-value">
+                            {{ $application->user?->name ?? 'Unknown student' }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">▣ Position</div>
+                        <div class="detail-value">
+                            {{ $application->position }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">▦ Date</div>
+                        <div class="detail-value">
+                            {{ $application->application_date->format('d/m/Y') }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">State</div>
+                        <div class="detail-value">
+                            {{ $application->state }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="remarks"><strong>Remarks</strong>{{ $application->remarks ?: 'No remarks provided.' }}</div>
+
+                <div class="card-footer">
+
+                    <div>
+                        <strong>Ready to decide?</strong>
+
+                        <div class="muted">
+                            Choose a decision for this application.
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+
+                        <form
+                            method="POST"
+                            action="{{ route('admin.reject', $application) }}"
+                        >
+                            @csrf
+                            @method('PATCH')
+
+                            <button
+                                type="submit"
+                                class="reject-button"
+                            >
+                                ✕ &nbsp; Reject
+                            </button>
+                        </form>
+
+                        <form
+                            method="POST"
+                            action="{{ route('admin.approve', $application) }}"
+                        >
+                            @csrf
+                            @method('PATCH')
+
+                            <button
+                                type="submit"
+                                class="approve-button"
+                            >
+                                ✓ &nbsp; Approve
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        @empty
+
+            <div class="empty-state">
+                <h2>No pending applications found.</h2>
+
+                <p class="muted">
+                    New student applications will appear here
+                    when they are submitted.
+                </p>
+            </div>
+
+        @endforelse
+
+    </div>
+
+    <!-- Right Side Panel -->
+
+    <aside class="advice-panel">
+
+        <div class="small-label">
+            A THOUGHTFUL NEXT STEP
         </div>
-    </header>
-    <main class="portal-enter mx-auto max-w-5xl px-5 py-12 sm:px-8">
-        <section class="portal-card rounded-[28px] bg-[#164c3b] px-7 py-10 text-white sm:px-10">
-            <p class="text-xs font-semibold uppercase tracking-[.2em] text-[#d8e7c6]">Administrator portal</p>
-            <h1 class="mt-3 text-3xl font-semibold tracking-tight">Welcome, {{ Auth::user()->name }}.</h1>
-            <p class="mt-3 max-w-2xl text-sm leading-6 text-white/75">Your administrator account is active. Student application review tools can be added to this workspace.</p>
-        </section>
-    </main>
-</body>
-</html>
+
+        <h2>
+            Bright futures.<br>
+            Considered<br>
+            decisions.
+        </h2>
+
+        <div class="peach-line"></div>
+
+        <h3>☑ &nbsp; Before you decide</h3>
+
+        <p>
+            Review the student, position, date and remarks
+            before choosing Approve or Reject.
+        </p>
+
+    </aside>
+
+</div>
+
+@endsection
+
+@section('scripts')
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const filterForm = document.getElementById('filterForm');
+
+    let searchTimer;
+
+    searchInput.addEventListener('input', function () {
+        clearTimeout(searchTimer);
+
+        searchTimer = setTimeout(function () {
+            filterForm.submit();
+        }, 700);
+    });
+</script>
+
+@endsection
