@@ -315,6 +315,167 @@
             width: 100%;
         }
     }
+
+    /* Compact all-applications page to match the student interface scale. */
+    .all-container {
+        max-width: none;
+        margin: 20px 0;
+        padding: 0;
+    }
+
+    .all-banner {
+        border-radius: 20px;
+        padding: 24px 28px;
+        margin-bottom: 18px;
+    }
+
+    .all-banner h1 {
+        font-size: 25px;
+        margin-bottom: 6px;
+    }
+
+    .all-banner p {
+        font-size: 13px;
+    }
+
+    .summary-grid {
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .summary-card {
+        border-radius: 14px;
+        padding: 17px;
+    }
+
+    .summary-card p {
+        font-size: 11px;
+        margin-bottom: 7px;
+    }
+
+    .summary-card h2 {
+        font-size: 24px;
+    }
+
+    .status-tabs {
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+
+    .status-tab {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    .all-filters {
+        gap: 9px;
+        margin-bottom: 18px;
+    }
+
+    .all-filters input,
+    .all-filters select {
+        min-width: 140px;
+        padding: 10px 11px;
+        font-size: 12px;
+    }
+
+    .filter-button,
+    .reset-button {
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+
+    .record-count {
+        font-size: 11px;
+        margin-bottom: 12px;
+    }
+
+    .application-record {
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 14px;
+    }
+
+    .record-header {
+        gap: 12px;
+        padding-bottom: 14px;
+    }
+
+    .company-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 14px;
+    }
+
+    .company-info h3 {
+        font-size: 16px;
+    }
+
+    .company-info p,
+    .record-details p,
+    .remarks-box {
+        font-size: 12px;
+    }
+
+    .record-status {
+        padding: 6px 11px;
+        font-size: 11px;
+    }
+
+    .record-details {
+        gap: 14px;
+        padding: 17px 0;
+    }
+
+    .record-details small {
+        font-size: 11px;
+        margin-bottom: 4px;
+    }
+
+    .record-footer a,
+    .record-footer summary {
+        font-size: 12px;
+    }
+
+    .remarks-box {
+        padding: 13px;
+        margin-top: 12px;
+    }
+
+    .empty-records {
+        border-radius: 16px;
+        padding: 42px 18px;
+    }
+
+    .empty-records h3 {
+        font-size: 16px;
+    }
+
+    .empty-records p {
+        font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .all-container {
+            margin: 16px 0;
+        }
+
+        .all-banner {
+            padding: 20px;
+        }
+    }
+
+    .summary-card:nth-child(2) {
+        animation-delay: 60ms;
+    }
+
+    .summary-card:nth-child(3) {
+        animation-delay: 100ms;
+    }
+
+    .summary-card:nth-child(4) {
+        animation-delay: 140ms;
+    }
 </style>
 
 <div class="all-container">

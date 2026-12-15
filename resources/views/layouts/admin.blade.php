@@ -514,6 +514,320 @@
             border-bottom-color: #29483b;
         }
 
+
+        /* Keep administrator screens on the same compact scale as student pages. */
+        body {
+            font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+            font-size: 14px;
+        }
+
+        .admin-header {
+            padding: 16px 0;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+        }
+
+        .brand-name {
+            font-size: 15px;
+        }
+
+        .admin-role,
+        .logout-button {
+            padding: 8px 13px;
+            font-size: 12px;
+        }
+
+        .admin-banner {
+            border-radius: 24px;
+            padding: 12px;
+            margin: 12px 0 22px;
+            gap: 18px;
+        }
+
+        .banner-content {
+            padding: 20px;
+        }
+
+        .banner-content h1 {
+            font-size: clamp(25px, 2.5vw, 36px);
+            margin: 12px 0;
+        }
+
+        .banner-content p {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .banner-image {
+            height: 160px;
+            border-radius: 16px;
+        }
+
+        .admin-nav {
+            gap: 22px;
+        }
+
+        .admin-nav a {
+            padding: 10px 4px;
+            font-size: 12px;
+            border-bottom-width: 2px;
+        }
+
+        .section-heading {
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 {
+            font-size: 18px;
+        }
+
+        .muted,
+        .count-badge {
+            font-size: 11px;
+        }
+
+        .filter-bar {
+            gap: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+            border-radius: 14px;
+        }
+
+        .filter-bar input,
+        .filter-bar select {
+            padding: 10px 12px;
+            font-size: 12px;
+        }
+
+        .reset-button {
+            padding: 9px 14px;
+            font-size: 12px;
+        }
+
+        .review-grid {
+            gap: 18px;
+        }
+
+        .application-card {
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 14px;
+        }
+
+        .card-header {
+            gap: 12px;
+            padding-bottom: 16px;
+        }
+
+        .company-info {
+            gap: 12px;
+        }
+
+        .company-logo {
+            width: 46px;
+            height: 46px;
+            font-size: 12px;
+        }
+
+        .company-name {
+            font-size: 17px;
+        }
+
+        .status-badge {
+            padding: 6px 10px;
+            font-size: 11px;
+        }
+
+        .application-details {
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .detail-label {
+            margin-bottom: 5px;
+            font-size: 11px;
+        }
+
+        .detail-value {
+            font-size: 13px;
+        }
+
+        .remarks {
+            padding: 14px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .remarks strong {
+            font-size: 11px;
+        }
+
+        .card-footer {
+            gap: 12px;
+            margin-top: 18px;
+            padding-top: 16px;
+        }
+
+        .card-footer strong,
+        .approve-button,
+        .back-button,
+        .reject-button {
+            font-size: 12px;
+        }
+
+        .approve-button,
+        .back-button,
+        .reject-button {
+            padding: 10px 16px;
+        }
+
+        .action-buttons {
+            gap: 8px;
+        }
+
+        .advice-panel {
+            min-height: 0;
+            padding: 22px;
+            border-radius: 20px;
+        }
+
+        .advice-panel h2 {
+            font-size: 24px;
+            margin: 18px 0;
+        }
+
+        .advice-panel p {
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .empty-state {
+            border-radius: 18px;
+            padding: 42px 20px;
+        }
+
+        .empty-state h2 {
+            font-size: 18px;
+        }
+
+        .admin-footer {
+            padding: 18px 0;
+            margin-top: 30px;
+            font-size: 10px;
+        }
+
+        @media (max-width: 850px) {
+            .banner-image {
+                height: 140px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .banner-content {
+                padding: 16px;
+            }
+
+            .banner-content h1 {
+                font-size: 26px;
+            }
+
+            .application-card {
+                padding: 16px;
+            }
+        }
+
+        /* Subtle entrance and hover motion, matching the student portal. */
+        .admin-banner,
+        .section-heading,
+        .filter-bar,
+        .application-card,
+        .advice-panel,
+        .empty-state,
+        .all-banner,
+        .summary-card,
+        .status-tabs,
+        .all-filters,
+        .application-record,
+        .empty-records {
+            animation: portal-fade-up 520ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+        }
+
+        .admin-banner {
+            animation-delay: 40ms;
+        }
+
+        .section-heading,
+        .all-banner {
+            animation-delay: 80ms;
+        }
+
+        .filter-bar,
+        .status-tabs,
+        .all-filters {
+            animation-delay: 120ms;
+        }
+
+        .application-card,
+        .application-record,
+        .summary-card,
+        .advice-panel {
+            transition:
+                transform 220ms ease,
+                box-shadow 220ms ease;
+        }
+
+        .application-card:hover,
+        .application-record:hover,
+        .summary-card:hover,
+        .advice-panel:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgb(35 54 43 / 8%);
+        }
+
+        .banner-image {
+            transition: transform 600ms cubic-bezier(0.2, 0.7, 0.25, 1);
+        }
+
+        .admin-banner:hover .banner-image {
+            transform: scale(1.02);
+        }
+
+        .approve-button,
+        .reject-button,
+        .back-button,
+        .filter-button,
+        .reset-button,
+        .status-tab,
+        .admin-nav a,
+        .logout-button {
+            transition:
+                transform 160ms ease,
+                box-shadow 160ms ease,
+                background-color 160ms ease,
+                color 160ms ease;
+        }
+
+        .approve-button:hover,
+        .reject-button:hover,
+        .back-button:hover,
+        .filter-button:hover,
+        .reset-button:hover,
+        .logout-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgb(35 54 43 / 10%);
+        }
+
+        .approve-button:active,
+        .reject-button:active,
+        .back-button:active,
+        .filter-button:active,
+        .logout-button:active {
+            transform: translateY(0) scale(0.98);
+        }
     </style>
 </head>
 
@@ -522,7 +836,12 @@
 
         <header class="admin-header">
             <div class="brand">
-                <div class="brand-logo">◇</div>
+                <div class="brand-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                        <path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z" />
+                        <path d="M6.5 11.1v5.1c3.3 2.4 7.7 2.4 11 0v-5.1M21.5 9v6" />
+                    </svg>
+                </div>
 
                 <div>
                     <div class="brand-name">
@@ -599,7 +918,7 @@
             </span>
 
             <span>
-                LEARN. CONNECT. GROW. &nbsp; 🟠 🟣
+                LEARN. CONNECT. GROW.
             </span>
         </footer>
 
