@@ -6,15 +6,34 @@ A disposable web prototype for the Group 6 internship application scenario. The 
 
 The faculty needs a system for students to record internship applications and for administrators to review them.
 
-| Requirement                                                                   | Prototype status                                                        |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| FR1: Students and administrators register and log in                          | Implemented. Registration returns users to the login page.              |
-| FR2: Students create an application with company, position, date, and remarks | Implemented. The form also records the state/location.                  |
-| FR3: Students delete a pending application                                    | Implemented with a confirmation dialog.                                 |
-| FR4: Students update a pending application                                    | Implemented.                                                            |
-| FR5: Administrators approve or reject pending applications                    | Not implemented yet. The admin account currently has a basic dashboard. |
+| Requirement                                                                   | Prototype status                                                              |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| FR1: Students and administrators register and log in                          | Implemented. Registration returns users to the login page.                    |
+| FR2: Students create an application with company, position, date, and remarks | Implemented. The form also records the state/location.                        |
+| FR3: Students delete a pending application                                    | Implemented with a confirmation dialog.                                       |
+| FR4: Students update a pending application                                    | Implemented.                                                                  |
+| FR5: Administrators approve or reject pending applications                    | Implemented. Admins can filter applications by state and internship position. |
 
 This repository contains the prototype, not the separate production application. Administrator self-registration is enabled for this coursework prototype and should be restricted before any real deployment.
+
+## Figma prototype and client feedback
+
+[View the Group 6 Figma prototype](https://www.figma.com/design/muELKNkqlPgbtj7MVqZgVH/des3083-prototype?node-id=0-1&t=tSwRHvi27qShI84c-0)
+
+The prototype was reviewed with the client in three meetings:
+
+1. **Meeting 1:** The initial Figma prototype was presented. The client requested an administrator filter by state.
+2. **Meeting 2:** The client requested an additional administrator filter by internship position.
+3. **Meeting 3:** The revised prototype was presented and approved by the client.
+
+The prototype informed the requirements and interface for the coursework implementation. Keep prototype evidence distinct from any separate production implementation.
+
+## Administrator workflow
+
+- Review pending student applications.
+- Filter applications by state and internship position.
+- Approve or reject pending applications.
+- View application records by status.
 
 ## Technology
 
