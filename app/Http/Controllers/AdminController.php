@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 class AdminController extends Controller
 {
     // Position dropdown options
+    /** @return list<string> */
     private function getPositions(): array
     {
         return [
@@ -29,6 +30,7 @@ class AdminController extends Controller
     }
 
     // State dropdown options
+    /** @return list<string> */
     private function getStates(): array
     {
         return [
@@ -217,7 +219,7 @@ class AdminController extends Controller
             ]);
 
         abort_unless(
-            $updated,
+            $updated > 0,
             409,
             'Application already reviewed.'
         );
@@ -241,7 +243,7 @@ class AdminController extends Controller
             ]);
 
         abort_unless(
-            $updated,
+            $updated > 0,
             409,
             'Application already reviewed.'
         );
