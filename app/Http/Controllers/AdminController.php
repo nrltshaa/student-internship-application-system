@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\InternshipApplication;
-use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
@@ -64,16 +64,16 @@ class AdminController extends Controller
             ->where('status', 'Pending');
 
         // Search by company name
-        if (!empty($filters['search'])) {
+        if (! empty($filters['search'])) {
             $query->where(
                 'company_name',
                 'like',
-                '%' . $filters['search'] . '%'
+                '%'.$filters['search'].'%'
             );
         }
 
         // Filter by position
-        if (!empty($filters['position'])) {
+        if (! empty($filters['position'])) {
             $query->where(
                 'position',
                 $filters['position']
@@ -81,7 +81,7 @@ class AdminController extends Controller
         }
 
         // Filter by state
-        if (!empty($filters['state'])) {
+        if (! empty($filters['state'])) {
             $query->where(
                 'state',
                 $filters['state']
@@ -121,7 +121,7 @@ class AdminController extends Controller
         $query = InternshipApplication::with('user');
 
         // Search by company name or student name
-        if (!empty($filters['search'])) {
+        if (! empty($filters['search'])) {
 
             $search = $filters['search'];
 
@@ -130,22 +130,22 @@ class AdminController extends Controller
                 $q->where(
                     'company_name',
                     'like',
-                    '%' . $search . '%'
+                    '%'.$search.'%'
                 )
-                ->orWhereHas('user', function ($userQuery) use ($search) {
+                    ->orWhereHas('user', function ($userQuery) use ($search) {
 
-                    $userQuery->where(
-                        'name',
-                        'like',
-                        '%' . $search . '%'
-                    );
+                        $userQuery->where(
+                            'name',
+                            'like',
+                            '%'.$search.'%'
+                        );
 
-                });
+                    });
             });
         }
 
         // Filter by position
-        if (!empty($filters['position'])) {
+        if (! empty($filters['position'])) {
             $query->where(
                 'position',
                 $filters['position']
@@ -153,7 +153,7 @@ class AdminController extends Controller
         }
 
         // Filter by state
-        if (!empty($filters['state'])) {
+        if (! empty($filters['state'])) {
             $query->where(
                 'state',
                 $filters['state']
@@ -161,7 +161,7 @@ class AdminController extends Controller
         }
 
         // Filter by application status
-        if (!empty($filters['status'])) {
+        if (! empty($filters['status'])) {
             $query->where(
                 'status',
                 $filters['status']
@@ -207,8 +207,7 @@ class AdminController extends Controller
     // Approve application
     public function approve(
         InternshipApplication $application
-    ): RedirectResponse
-    {
+    ): RedirectResponse {
         $updated = InternshipApplication::whereKey(
             $application->id
         )
@@ -232,8 +231,7 @@ class AdminController extends Controller
     // Reject application
     public function reject(
         InternshipApplication $application
-    ): RedirectResponse
-    {
+    ): RedirectResponse {
         $updated = InternshipApplication::whereKey(
             $application->id
         )
@@ -257,8 +255,7 @@ class AdminController extends Controller
     // Display approved application details
     public function approved(
         InternshipApplication $application
-    ): View
-    {
+    ): View {
         abort_unless(
             $application->status === 'Approved',
             404
@@ -275,8 +272,7 @@ class AdminController extends Controller
     // Display rejected application details
     public function rejected(
         InternshipApplication $application
-    ): View
-    {
+    ): View {
         abort_unless(
             $application->status === 'Rejected',
             404
@@ -290,4 +286,3 @@ class AdminController extends Controller
         );
     }
 }
-

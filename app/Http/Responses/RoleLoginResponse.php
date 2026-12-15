@@ -2,8 +2,8 @@
 
 namespace App\Http\Responses;
 
-use Laravel\Fortify\Contracts\LoginResponse;
 use Inertia\Inertia;
+use Laravel\Fortify\Contracts\LoginResponse;
 
 class RoleLoginResponse implements LoginResponse
 {
