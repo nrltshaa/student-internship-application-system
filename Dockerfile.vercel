@@ -1,14 +1,18 @@
 FROM node:22-bookworm-slim AS node
 FROM composer:2 AS composer
-FROM dunglas/frankenphp:1-php8.4-bookworm
+FROM php:8.4-apache-bookworm
 
-RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
-RUN install-php-extensions pdo_pgsql intl bcmath
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends unzip libpq-dev libicu-dev libonig-dev \
+    && docker-php-ext-install -j$(nproc) pdo_pgsql intl bcmath mbstring \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
 RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm
 COPY --from=composer /usr/bin/composer /usr/local/bin/composer
-WORKDIR /app
+
+WORKDIR /var/www/html
 COPY composer.json composer.lock package.json package-lock.json ./
 COPY app ./app
 COPY bootstrap/app.php bootstrap/providers.php ./bootstrap/
@@ -18,21 +22,18 @@ COPY public ./public
 COPY resources ./resources
 COPY routes ./routes
 COPY artisan vite.config.ts tsconfig.json ./
+
 RUN mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions storage/framework/views storage/logs \
     && composer install --no-dev --no-interaction --prefer-dist --no-scripts --optimize-autoloader \
     && php artisan package:discover --ansi \
     && npm ci \
     && npm run build
-# Verify that the HTTP server returns the Laravel health page during the build.
-RUN LOG_CHANNEL=stderr frankenphp php-server --listen :8081 --root /app/public > /tmp/laravel-server.log 2>&1 & server=$!; \
-    for attempt in $(seq 1 20); do \
-        if php -r '$context = stream_context_create(["http" => ["header" => "Accept: application/json\r\n", "ignore_errors" => true, "timeout" => 3]]); $body = @file_get_contents("http://127.0.0.1:8081/up", false, $context); $data = is_string($body) ? json_decode($body, true) : null; $ok = ($data["status"] ?? null) === "up"; if (!$ok) {fwrite(STDERR, ($http_response_header[0] ?? "No HTTP response")."; bytes=".(is_string($body) ? strlen($body) : 0).PHP_EOL);} exit($ok ? 0 : 1);'; then \
-            kill "$server"; exit 0; \
-        fi; \
-        sleep 1; \
-    done; \
-    cat /tmp/laravel-server.log; kill "$server" || true; exit 1
+
+RUN sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' /etc/apache2/sites-available/000-default.conf \
+    && sed -i '/DocumentRoot \/var\/www\/html\/public/a\    FallbackResource /index.php' /etc/apache2/sites-available/000-default.conf \
+    && apache2ctl configtest
+
+RUN php -r 'require "vendor/autoload.php"; $app = require "bootstrap/app.php"; $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class); $request = Illuminate\Http\Request::create("/up", "GET", [], [], [], ["HTTP_ACCEPT" => "application/json"]); $response = $kernel->handle($request); if ($response->getStatusCode() !== 200 || (json_decode($response->getContent(), true)["status"] ?? null) !== "up") {fwrite(STDERR, "Laravel health check failed\n"); exit(1);} echo "Laravel health OK\n";'
 
 ENV PORT=80
-CMD ["sh", "-c", "exec frankenphp php-server --listen :${PORT:-80} --root /app/public"]
-
+CMD ["apache2-foreground"]
