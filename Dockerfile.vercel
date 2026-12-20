@@ -31,6 +31,7 @@ RUN mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions 
 
 RUN sed -i 's|DocumentRoot /var/www/html|DocumentRoot /var/www/html/public|' /etc/apache2/sites-available/000-default.conf \
     && sed -i '/DocumentRoot \/var\/www\/html\/public/a\    FallbackResource /index.php' /etc/apache2/sites-available/000-default.conf \
+    && a2enmod rewrite \
     && apache2ctl configtest
 
 RUN php -r 'require "vendor/autoload.php"; $app = require "bootstrap/app.php"; $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class); $request = Illuminate\Http\Request::create("/up", "GET", [], [], [], ["HTTP_ACCEPT" => "application/json"]); $response = $kernel->handle($request); if ($response->getStatusCode() !== 200 || (json_decode($response->getContent(), true)["status"] ?? null) !== "up") {fwrite(STDERR, "Laravel health check failed\n"); exit(1);} echo "Laravel health OK\n";'
