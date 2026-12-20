@@ -40,7 +40,7 @@ The prototype informed the requirements and interface for the coursework impleme
 - PHP 8.3 or newer and Laravel 13
 - Vue 3, TypeScript, Inertia, and Fortify
 - Tailwind CSS
-- SQLite for the default local setup; Laravel can also be configured to use MySQL through `.env`
+- Supabase PostgreSQL for the hosted database
 
 ## Run locally
 
@@ -50,8 +50,6 @@ Requirements: PHP 8.3+, Composer, Node.js, and npm.
 composer install
 Copy-Item .env.example .env
 php artisan key:generate
-New-Item -ItemType File -Path database/database.sqlite -Force
-php artisan migrate
 npm install
 ```
 
@@ -65,7 +63,17 @@ php artisan serve
 npm run dev
 ```
 
-Open `http://127.0.0.1:8000`. To use MySQL, update the `DB_*` values in `.env` before running migrations. Never commit `.env` or the local SQLite database.
+## Connect to Supabase
+
+Create a Supabase project and open **Connect**. Copy the connection parameters from the Session pooler for local development. Fill in `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` in `.env` using those values. Set `DB_CONNECTION=pgsql`. PHP requires the `pdo_pgsql` extension.
+
+After configuring `.env`, run:
+
+```powershell
+php artisan migrate
+```
+
+Open `http://127.0.0.1:8000`. Keep `.env` out of Git. Existing local records are not copied by migrations.
 
 ## Student workflow
 
