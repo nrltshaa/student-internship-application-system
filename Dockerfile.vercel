@@ -24,9 +24,9 @@ RUN mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions 
     && npm ci \
     && npm run build
 # Verify that the HTTP server returns the Laravel health page during the build.
-RUN frankenphp php-server --listen :8081 --root /app/public > /tmp/laravel-server.log 2>&1 & server=$!; \
+RUN LOG_CHANNEL=stderr frankenphp php-server --listen :8081 --root /app/public > /tmp/laravel-server.log 2>&1 & server=$!; \
     for attempt in $(seq 1 20); do \
-        if php -r '$body = @file_get_contents("http://127.0.0.1:8081/up"); exit(is_string($body) && str_contains($body, "<!DOCTYPE html>") ? 0 : 1);'; then \
+        if php -r '$context = stream_context_create(["http" => ["header" => "Accept: application/json\r\n", "ignore_errors" => true, "timeout" => 3]]); $body = @file_get_contents("http://127.0.0.1:8081/up", false, $context); $data = is_string($body) ? json_decode($body, true) : null; $ok = ($data["status"] ?? null) === "up"; if (!$ok) {fwrite(STDERR, ($http_response_header[0] ?? "No HTTP response")."; bytes=".(is_string($body) ? strlen($body) : 0).PHP_EOL);} exit($ok ? 0 : 1);'; then \
             kill "$server"; exit 0; \
         fi; \
         sleep 1; \
