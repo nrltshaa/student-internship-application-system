@@ -23,6 +23,16 @@ RUN mkdir -p bootstrap/cache storage/framework/cache storage/framework/sessions 
     && php artisan package:discover --ansi \
     && npm ci \
     && npm run build
-COPY Caddyfile.vercel /etc/caddy/Caddyfile
+# Verify that the HTTP server returns the Laravel health page during the build.
+RUN frankenphp php-server --listen :8081 --root /app/public > /tmp/laravel-server.log 2>&1 & server=$!; \
+    for attempt in $(seq 1 20); do \
+        if php -r '$body = @file_get_contents("http://127.0.0.1:8081/up"); exit(is_string($body) && str_contains($body, "<!DOCTYPE html>") ? 0 : 1);'; then \
+            kill "$server"; exit 0; \
+        fi; \
+        sleep 1; \
+    done; \
+    cat /tmp/laravel-server.log; kill "$server" || true; exit 1
+
 ENV PORT=80
-CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
+CMD ["sh", "-c", "exec frankenphp php-server --listen :${PORT:-80} --root /app/public"]
+
